@@ -24,6 +24,7 @@ type LocationItem = {
   id: number;
   name: string;
   location: string;
+  explain: string | null;
   category: string;
   date_time: string | null;
   image: string | null;
@@ -83,6 +84,7 @@ export default function AdminDashboard() {
   const [locForm, setLocForm] = useState({
     name: "",
     location: "",
+    explain: "",
     category: "ร้านอาหาร",
     date_time: "Mon-Sun: 8AM - 6PM",
     phonenumber: "",
@@ -152,6 +154,7 @@ export default function AdminDashboard() {
     setLocForm({
       name: "",
       location: "",
+      explain: "",
       category: "ร้านอาหาร",
       date_time: "Mon-Sun: 8AM - 6PM",
       phonenumber: "",
@@ -169,6 +172,7 @@ export default function AdminDashboard() {
     setLocForm({
       name: item.name || "",
       location: item.location || "",
+      explain: item.explain || "",
       category: item.category || "ร้านอาหาร",
       date_time: item.date_time || "",
       phonenumber: item.phonenumber || "",
@@ -215,6 +219,7 @@ export default function AdminDashboard() {
       const payload = {
         name: locForm.name.trim(),
         location: locForm.location.trim(),
+        explain: locForm.explain.trim() || null,
         category: locForm.category,
         date_time: locForm.date_time.trim() || null,
         phonenumber: locForm.phonenumber.trim() || null,
@@ -385,6 +390,7 @@ export default function AdminDashboard() {
     const matchSearch =
       item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.explain?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.category?.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchStatus =
@@ -512,7 +518,7 @@ export default function AdminDashboard() {
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="ค้นหาชื่อ, ที่ตั้ง, ข้อความ..."
+                placeholder="ค้นหาชื่อ, ที่ตั้ง, รายละเอียด..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-9 pr-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -556,7 +562,7 @@ export default function AdminDashboard() {
                 <thead>
                   <tr className="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-600">
                     <th className="p-4">รูปภาพ</th>
-                    <th className="p-4">ชื่อสถานที่ / ที่ตั้ง</th>
+                    <th className="p-4">ชื่อสถานที่ / ที่ตั้ง / รายละเอียด</th>
                     <th className="p-4">หมวดหมู่</th>
                     <th className="p-4">เวลาเปิด-ปิด / เบอร์โทร</th>
                     <th className="p-4">คะแนน</th>
@@ -587,11 +593,16 @@ export default function AdminDashboard() {
                             </div>
                           )}
                         </td>
-                        <td className="p-4">
+                        <td className="p-4 max-w-xs">
                           <p className="font-bold text-slate-900">{item.name}</p>
                           <p className="text-xs text-slate-500 mt-0.5">
                             {item.location}
                           </p>
+                          {item.explain && (
+                            <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                              {item.explain}
+                            </p>
+                          )}
                         </td>
                         <td className="p-4">
                           <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
@@ -809,6 +820,19 @@ export default function AdminDashboard() {
                   value={locForm.location}
                   onChange={(e) =>
                     setLocForm({ ...locForm, location: e.target.value })
+                  }
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold mb-1">รายละเอียดสถานที่</label>
+                <textarea
+                  rows={3}
+                  placeholder="เช่น บรรยากาศดี เมนูแนะนำ ที่จอดรถ หรือข้อมูลเพิ่มเติม..."
+                  value={locForm.explain}
+                  onChange={(e) =>
+                    setLocForm({ ...locForm, explain: e.target.value })
                   }
                   className="w-full border border-slate-300 rounded-lg px-3 py-2"
                 />
